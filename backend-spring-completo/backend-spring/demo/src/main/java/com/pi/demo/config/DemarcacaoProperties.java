@@ -20,5 +20,12 @@ public record DemarcacaoProperties(
         /** intervalo entre frames do monitoramento */
         @DefaultValue("PT0.3S") Duration intervalo,
         /** tempo minimo entre duas inspecoes da mesma tampa */
-        @DefaultValue("PT2S") Duration cooldown) {
+        @DefaultValue("PT2S") Duration cooldown,
+        /** faixa de matiz (graus) considerada verde: 70 a 180 */
+        @DefaultValue("70") double matizMinimo,
+        @DefaultValue("180") double matizMaximo,
+        /** saturacao minima (0 a 1) para contar o pixel como cor */
+        @DefaultValue("0.2") double saturacaoMinima,
+        /** brilho minimo (0 a 1) para contar o pixel como cor */
+        @DefaultValue("0.15") double valorMinimo) {
 }

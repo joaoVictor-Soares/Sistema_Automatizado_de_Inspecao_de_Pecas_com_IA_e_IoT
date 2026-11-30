@@ -41,7 +41,7 @@ public final class DemarcacaoDetector {
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
                 int rgb = img.getRGB(x, y);
-                if (ehVerde((rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF)) {
+                if (ehVerde((rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF, roi)) {
                     verdes++;
                 }
                 total++;
@@ -50,8 +50,8 @@ public final class DemarcacaoDetector {
         return total == 0 ? 0.0 : (double) verdes / total;
     }
 
-    /** Mesma faixa da captura Java (OpenCV H 35..90 = 70..180 graus; S >= 0.2; V >= 0.15). */
-    static boolean ehVerde(int r, int g, int b) {
+    /** Faixa de cor da tampa verde (padrao: matiz 70..180 graus, S >= 0.2, V >= 0.15). Valores vem de DemarcacaoProperties. */
+    static boolean ehVerde(int r, int g, int b, DemarcacaoProperties roi) {
         int max = Math.max(r, Math.max(g, b));
         int min = Math.min(r, Math.min(g, b));
         if (max == 0) {
@@ -59,7 +59,7 @@ public final class DemarcacaoDetector {
         }
         double saturacao = (max - min) / (double) max;
         double valor = max / 255.0;
-        if (saturacao < 0.2 || valor < 0.15) {
+        if (saturacao < roi.saturacaoMinima() || valor < roi.valorMinimo()) {
             return false;
         }
         double d = max - min;
@@ -74,7 +74,7 @@ public final class DemarcacaoDetector {
         if (matiz < 0) {
             matiz += 360;
         }
-        return matiz >= 70 && matiz <= 180;
+        return matiz >= roi.matizMinimo() && matiz <= roi.matizMaximo();
     }
 
     private static int limitar(int valor, int min, int max) {
