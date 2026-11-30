@@ -67,11 +67,11 @@ public class CameraService {
 
             if (!processo.waitFor(props.timeout().toMillis(), TimeUnit.MILLISECONDS)) {
                 processo.destroyForcibly();
-                throw new CameraException("Timeout ao capturar imagem da camera " + props.dispositivo());
+                throw new CameraException("Timeout ao capturar imagem da camera " + origem());
             }
             if (processo.exitValue() != 0 || imagem.length == 0) {
                 String erro = new String(processo.getErrorStream().readAllBytes()).trim();
-                throw new CameraException("ffmpeg falhou ao capturar de " + props.dispositivo()
+                throw new CameraException("ffmpeg falhou ao capturar de " + origem()
                         + (erro.isEmpty() ? "" : ": " + erro));
             }
             return imagem;

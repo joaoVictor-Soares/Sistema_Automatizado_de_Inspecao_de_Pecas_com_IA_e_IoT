@@ -22,7 +22,7 @@ services:
     build: ./api
     image: inspecao-ia-api
     ports:
-      - "8000:8000"
+      - "${IA_PORTA:-8000}:8000"
     volumes:
       - ./modelos:/modelos:ro
     environment:
