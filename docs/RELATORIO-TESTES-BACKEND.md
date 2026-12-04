@@ -76,10 +76,12 @@ Este relatório descreve os testes automatizados do backend Spring (Java 21, Spr
 
 | Grupo | Casos | Resultado | Data |
 |---|---|---|---|
-| Testes existentes (seção 3, cinco primeiros arquivos) | 21 | **21 aprovados, 0 falhas, 0 erros** | 2026-11-30 (Windows) |
-| Testes novos (T-01 a T-24) | 24 | **pendente de execução** | — |
+| Testes existentes (seção 3, cinco primeiros arquivos) | 21 | **21 aprovados, 0 falhas, 0 erros** | 2026-12-04 (Windows, `mvnw test`, BUILD SUCCESS em 34,9 s) |
+| Testes novos (`DemarcacaoDetectorTest`, `InspecaoOrchestratorServiceTest`, `PythonMlClientTest`) | 24 | **pendente de execução** | — |
 
-Os testes novos foram escritos sem execução no ambiente de desenvolvimento, por falta de acesso às dependências do Maven nesse ambiente. Antes de usar este relatório como evidência, execute `mvnw.cmd test` e atualize a tabela acima.
+A saída completa da execução de 2026-12-04 está em `docs/qualidade/evidencias/backend/mvnw-test-saida-windows.txt`. Ela cobre apenas os 21 testes existentes: os 24 testes novos não aparecem nessa execução e ainda não foram executados. Eles foram escritos sem execução no ambiente de desenvolvimento, por falta de acesso às dependências do Maven nesse ambiente. Execute `mvnw.cmd test` com esses arquivos presentes e atualize esta tabela.
+
+Observação: a execução registrou aviso de `seguranca.segredo` não definido (segredo aleatório nos testes de token, esperado nesse cenário) e avisos do Mockito sobre agente Java carregado dinamicamente. Não afetam o resultado.
 
 ## 6. Como executar
 

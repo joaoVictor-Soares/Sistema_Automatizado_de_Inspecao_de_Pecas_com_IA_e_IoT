@@ -1,0 +1,112 @@
+C:\Users\User\Desktop\sistemaAutomatizado\backend-spring-completo\backend-spring\demo>mvnw test
+[INFO] Scanning for projects...
+[INFO] Loaded 24754 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------------< com.pi:demo >-----------------------------
+[INFO] Building demo 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ demo ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ demo ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ demo ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ demo ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ demo ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.pi.demo.DemoApplicationTests
+19:30:33.981 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.pi.demo.DemoApplicationTests]: DemoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:30:34.343 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.pi.demo.DemoApplication for test class com.pi.demo.DemoApplicationTests
+19:30:34.646 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.pi.demo.DemoApplicationTests]: DemoApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:30:34.651 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.pi.demo.DemoApplication for test class com.pi.demo.DemoApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-04T19:30:36.389-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.DemoApplicationTests         : Starting DemoApplicationTests using Java 21.0.8 with PID 19156 (started by User in C:\Users\User\Desktop\sistemaAutomatizado\backend-spring-completo\backend-spring\demo)
+2026-12-04T19:30:36.396-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.DemoApplicationTests         : The following 1 profile is active: "test"
+2026-12-04T19:30:39.222-03:00  INFO 19156 --- [demo] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-04T19:30:39.469-03:00  INFO 19156 --- [demo] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 216 ms. Found 4 JPA repository interfaces.
+2026-12-04T19:30:41.856-03:00  INFO 19156 --- [demo] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-04T19:30:42.076-03:00  INFO 19156 --- [demo] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-04T19:30:43.325-03:00  INFO 19156 --- [demo] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-04T19:30:43.393-03:00  INFO 19156 --- [demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-04T19:30:43.742-03:00  INFO 19156 --- [demo] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-12-04T19:30:43.746-03:00  INFO 19156 --- [demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-04T19:30:43.859-03:00  INFO 19156 --- [demo] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+        Database JDBC URL [jdbc:h2:mem:testdb]
+        Database driver: H2 JDBC Driver
+        Database dialect: H2Dialect
+        Database version: 2.4.240
+        Default catalog/schema: TESTDB/PUBLIC
+        Autocommit mode: undefined/unknown
+        Isolation level: READ_COMMITTED [default READ_COMMITTED]
+        JDBC fetch size: 100
+        Pool: DataSourceConnectionProvider
+        Minimum pool size: undefined/unknown
+        Maximum pool size: undefined/unknown
+2026-12-04T19:30:46.130-03:00  INFO 19156 --- [demo] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-04T19:30:46.214-03:00  INFO 19156 --- [demo] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-04T19:30:47.712-03:00  INFO 19156 --- [demo] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-04T19:30:51.555-03:00  INFO 19156 --- [demo] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-04T19:30:53.858-03:00  INFO 19156 --- [demo] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-04T19:30:54.126-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.DemoApplicationTests         : Started DemoApplicationTests in 18.826 seconds (process running for 22.823)
+2026-12-04T19:30:54.908-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.UsuarioService       : Administrador inicial criado: admin@local
+2026-12-04T19:30:55.089-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EsteiraService       : Esteira marcada como ATIVA (subida da aplicacao).
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\User\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.61 s -- in com.pi.demo.DemoApplicationTests
+[INFO] Running com.pi.demo.security.LoginLimiterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.pi.demo.security.LoginLimiterTest
+[INFO] Running com.pi.demo.security.TokenServiceTest
+2026-12-04T19:30:56.168-03:00  WARN 19156 --- [demo] [           main] com.pi.demo.security.TokenService        : seguranca.segredo nao definido: usando segredo aleatorio. Os tokens deixam de valer a cada reinicio. Defina SEGURANCA_SEGREDO (min. 32 caracteres) para manter as sessoes.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.100 s -- in com.pi.demo.security.TokenServiceTest
+[INFO] Running com.pi.demo.service.AtuadorServiceImplTest
+2026-12-04T19:30:56.264-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Saida bit 0: ATIVA
+2026-12-04T19:30:56.348-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Saida bit 0: INATIVA
+2026-12-04T19:30:56.356-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.AtuadorServiceImpl   : Tempo de acionamento do atuador alterado para 150ms.
+2026-12-04T19:30:56.356-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Saida bit 0: ATIVA
+2026-12-04T19:30:56.520-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Saida bit 0: INATIVA
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.278 s -- in com.pi.demo.service.AtuadorServiceImplTest
+[INFO] Running com.pi.demo.service.EspSimuladoGatewayTest
+2026-12-04T19:30:56.547-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Entrada bit 0: ATIVA
+2026-12-04T19:30:56.615-03:00  INFO 19156 --- [demo] [   esp-simulado] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Entrada bit 0: INATIVA
+2026-12-04T19:30:56.636-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Entrada bit 0: ATIVA
+2026-12-04T19:30:56.636-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Entrada bit 0: INATIVA
+2026-12-04T19:30:56.648-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Entrada bit 0: ATIVA
+2026-12-04T19:30:56.648-03:00  INFO 19156 --- [demo] [           main] com.pi.demo.service.EspSimuladoGateway   : [SIMULADO] Entrada bit 1: INATIVA
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.127 s -- in com.pi.demo.service.EspSimuladoGatewayTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  34.950 s
+[INFO] Finished at: 2026-12-04T19:30:57-03:00
+[INFO] ------------------------------------------------------------------------

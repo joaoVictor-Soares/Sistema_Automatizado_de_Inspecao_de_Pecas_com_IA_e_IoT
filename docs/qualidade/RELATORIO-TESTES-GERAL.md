@@ -12,7 +12,7 @@ Este relatório separa o que foi **medido** (executado e com resultado registrad
 
 | Componente | Casos automatizados | Resultado medido | Cobertura medida | Situação |
 |---|---|---|---|---|
-| Backend Spring (Java 21) | 45 | **21 aprovados** (30/11/2026, Windows) | não medida | **24 casos novos pendentes** |
+| Backend Spring (Java 21) | 45 | **21 aprovados** (04/12/2026, Windows, `mvnw test`) | não medida | **24 casos novos pendentes** |
 | API de IA (FastAPI) | 21 | **20 aprovados, 1 falha conhecida** (`xfail`) | 97% de `main.py` | medido nesta entrega |
 | Modelo de classificação | avaliação de validação do treino | acurácia 88,3% | matriz de confusão | reprovadas: recall 81,6% |
 | App React Native (serviços) | 41 | **41 aprovados** | 99% das instruções em `src/services` | medido nesta entrega |
@@ -39,7 +39,7 @@ Os 21 casos medidos cobrem o token, o limite de tentativas de login e o acioname
 
 **Limite:** a cobertura do backend não foi medida. O Maven Central não estava acessível no ambiente de análise, então o JaCoCo não foi executado.
 
-**Ação pendente:** no Windows, rodar `mvnw.cmd test` na pasta `backend-spring-completo\backend-spring\demo` e registrar a saída em `RELATORIO-TESTES-BACKEND.md`, seção 5. Depois, rodar `mvnw.cmd verify` com o JaCoCo ativo para obter a cobertura.
+**Execução registrada:** em 04/12/2026, no Windows, `mvnw.cmd test` retornou BUILD SUCCESS com 21 testes aprovados (saída em `evidencias/backend/mvnw-test-saida-windows.txt`). **Ação pendente:** executar os 24 casos novos, rodar `mvnw.cmd verify` com o JaCoCo ativo e registrar a cobertura.
 
 ## 3. API de IA (`ia-docker/api`)
 
@@ -120,14 +120,14 @@ O firmware (`mesa-de-lorenzo/src/main.cpp`) não tem teste automatizado. Os caso
 
 1. **Recall de reprovadas de 81,6%** no modelo. É o risco de maior impacto: peça defeituosa passa como aprovada.
 2. **Sem conjunto de teste independente** para o modelo, e possível vazamento de imagens entre treino e validação.
-3. **Backend não compilado e não medido nesta entrega** (24 casos pendentes, cobertura desconhecida).
+3. **Backend compilado e 21 testes aprovados (04/12/2026), mas 24 casos novos não executados e cobertura não medida.**
 4. **Firmware sem teste automatizado.** Depende de execução manual na bancada.
 5. **EMI da mesa seletora** em 24 V: já identificada como risco para a alimentação da ESP e da câmera USB (ver histórico de diagnóstico). Ainda não há medição.
 6. **Sem autenticação na API de IA** (SEC-13). Aceitável só com a API escutando em `127.0.0.1`.
 
 ## 8. Próximos passos, em ordem
 
-1. Rodar `mvnw.cmd verify` no Windows e registrar a saída (fecha o backend).
+1. Executar os 24 casos novos (`mvnw.cmd test`) e rodar `mvnw.cmd verify` com JaCoCo; registrar as saídas (fecha o backend).
 2. Medir a carga na Pi com o script `carga/teste_carga.py` e preencher `RELATORIO-CARGA.md`.
 3. Executar os casos F-01 a F-07 na bancada.
 4. Coletar um conjunto de teste independente para o modelo e definir a meta de recall de reprovadas.
