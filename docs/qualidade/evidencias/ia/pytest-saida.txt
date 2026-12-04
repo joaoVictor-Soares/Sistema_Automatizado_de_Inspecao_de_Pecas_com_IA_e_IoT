@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /tmp/claude-0/-home-claude/18e30f34-3c3e-59c4-a4da-ef34fe6f305b/scratchpad/venv-ia/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/sistema_automatizado_de_inspecao_de_pecas_com_ia_e_iot/ia-docker/api
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 21 items
+
+tests/test_main.py::test_health_com_modelo_carregado PASSED              [  4%]
+tests/test_main.py::test_sobe_falha_sem_modelo PASSED                    [  9%]
+tests/test_main.py::test_predict_retorna_503_sem_interpretador PASSED    [ 14%]
+tests/test_main.py::test_resposta_tem_estrutura_e_probabilidades_somam_100 PASSED [ 19%]
+tests/test_main.py::test_acao_corresponde_ao_status[aprovadas] PASSED    [ 23%]
+tests/test_main.py::test_acao_corresponde_ao_status[reprovadas] PASSED   [ 28%]
+tests/test_main.py::test_predict_com_imagem_real_do_dataset PASSED       [ 33%]
+tests/test_main.py::test_predict_base64_aceita_base64_puro_e_data_url PASSED [ 38%]
+tests/test_main.py::test_arquivo_vazio_retorna_400 PASSED                [ 42%]
+tests/test_main.py::test_nao_imagem_retorna_400 PASSED                   [ 47%]
+tests/test_main.py::test_base64_invalido_retorna_400 PASSED              [ 52%]
+tests/test_main.py::test_upload_acima_de_10mb_retorna_413 PASSED         [ 57%]
+tests/test_main.py::test_base64_acima_de_10mb_retorna_413 PASSED         [ 61%]
+tests/test_main.py::test_decodificar_rejeita_bytes_invalidos PASSED      [ 66%]
+tests/test_main.py::test_preprocess_gera_tensor_180x180_rgb PASSED       [ 71%]
+tests/test_main.py::test_refinamento_desligado_mantem_a_inferencia PASSED [ 76%]
+tests/test_main.py::test_imagem_sem_peca_nao_vira_aprovada[preta-imagem0] PASSED [ 80%]
+tests/test_main.py::test_imagem_sem_peca_nao_vira_aprovada[branca-imagem1] PASSED [ 85%]
+tests/test_main.py::test_imagem_sem_peca_nao_vira_aprovada[ruido-imagem2] PASSED [ 90%]
+tests/test_main.py::test_imagem_com_dimensoes_absurdas_nao_gera_500 PASSED [ 95%]
+tests/test_main.py::test_exige_autenticacao XFAIL (SEC-13: API sem a...) [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+main.py     103      4     16      0    97%   31-32, 127-128
+-----------------------------------------------------
+TOTAL       103      4     16      0    97%
+Coverage JSON written to file /home/claude/sistema_automatizado_de_inspecao_de_pecas_com_ia_e_iot/docs/qualidade/evidencias/ia/coverage.json
+=========================== short test summary info ============================
+XFAIL tests/test_main.py::test_exige_autenticacao - SEC-13: API sem autenticacao, /docs publico
+======================== 20 passed, 1 xfailed in 13.08s ========================

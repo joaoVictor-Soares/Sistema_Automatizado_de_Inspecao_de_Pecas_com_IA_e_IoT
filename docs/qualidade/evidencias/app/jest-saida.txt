@@ -1,0 +1,17 @@
+-------------------------|---------|----------|---------|---------|-------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------------|---------|----------|---------|---------|-------------------
+All files                |   99.01 |    83.67 |   96.96 |   99.01 |                   
+ api.js                  |   93.75 |       80 |      75 |   93.75 | 34                
+ auth.js                 |     100 |      100 |     100 |     100 |                   
+ authEvents.js           |     100 |      100 |     100 |     100 |                   
+ authService.js          |     100 |    90.47 |     100 |     100 | 49                
+ controleService.js      |     100 |      100 |     100 |     100 |                   
+ monitoramentoService.js |     100 |    63.63 |     100 |     100 | 67-94             
+-------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 6 passed, 6 total
+Tests:       41 passed, 41 total
+Snapshots:   0 total
+Time:        0.416 s, estimated 1 s
+Ran all test suites.
