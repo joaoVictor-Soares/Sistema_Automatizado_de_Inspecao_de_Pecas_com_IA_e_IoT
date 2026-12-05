@@ -23,7 +23,7 @@ Medir o tempo de inferência da API de IA na Raspberry Pi 4, máquina real do si
 | Modelo | `ia-docker/modelos/modelo_producao.tflite` (*SHA-256 a confirmar: deve começar com `236e05f6`*) |
 | Refinamento | ligado (`REFINAR=true`) |
 | Cliente | `carga/teste_carga.py`, executado **na própria Pi**, mesmo dispositivo do servidor |
-| Temperatura, `get_throttled`, memória | *não registrados neste arquivo; ver seção 5* |
+| Temperatura, `get_throttled`, memória | ver seção 5 |
 
 **Nota de medição:** cliente e servidor dividem os 4 núcleos da Pi. Isso influencia a latência, principalmente no nível de concorrência 1, em que o cliente compete com a inferência por CPU.
 
@@ -50,14 +50,17 @@ Latências em milissegundos. Arquivo: `evidencias/carga/resultado-pi4.json`.
 
 **Taxa de erro:** 0% em todos os níveis (1.200 requisições, todas HTTP 200).
 
-## 5. Dados não registrados
+## 5. Condições da Pi durante a rodada
 
-Estes campos não vieram no arquivo e precisam ser preenchidos a partir da sessão da Pi:
+| Medição | Temperatura | `get_throttled` | Memória (`free -h`) |
+|---|---|---|---|
+| Antes da rodada | 50,1 °C | `0x0` | 328 MiB usados de 3,7 GiB; 2,5 GiB livres |
+| Depois da rodada | 64,2 °C | `0x0` | não medido |
 
-- **Temperatura:** início ____ °C, fim ____ °C, máximo ____ °C.
-- **`vcgencmd get_throttled`:** antes ____, depois ____. Valor diferente de `0x0` indica estrangulamento por tensão ou temperatura.
-- **Memória do processo da API:** pico ____ MB.
-- **Data da medição:** o arquivo traz `gerado_em: 2026-12-01 19:19`, mas a data de hoje é 04/12/2026. Confirmar se a rodada é de 01/12 ou se o relógio da Pi está errado (`date` na Pi).
+- `get_throttled = 0x0` antes e depois: sem estrangulamento por tensão nem por temperatura registrado nesses dois instantes.
+- A temperatura subiu 14 °C durante a rodada. Só temos os dois pontos (início e fim), então o pico real pode ter sido maior que 64,2 °C. Para fechar, rodar o `vcgencmd measure_temp` em intervalos durante a carga.
+- A memória do sistema foi medida antes do teste. A memória do processo da API não foi medida; registrar com `ps -o rss -p <pid>` na próxima rodada.
+- **Data da medição:** o arquivo traz `gerado_em: 2026-12-01 19:19`, mas a data de hoje é 04/12/2026. Confirmar com `date` na Pi.
 
 ## 6. Comparação com a medição em nuvem
 
@@ -76,14 +79,14 @@ Leitura: a Pi é de 6 a 9 vezes mais lenta que o contêiner de análise. A vazã
 |---|---|---|
 | Taxa de erro | 0% em todos os níveis | **Atende** (0% em todos) |
 | p95 com concorrência 1 | menor que o intervalo mínimo entre peças na esteira | **Pendente:** intervalo da esteira ainda não definido |
-| Temperatura máxima | menor que 80 °C | **Não medido** (seção 5) |
-| `get_throttled` durante a rodada | `0x0` | **Não medido** (seção 5) |
+| Temperatura máxima | menor que 80 °C | **Atende nos dois pontos medidos** (50,1 °C e 64,2 °C); pico durante a rodada não medido |
+| `get_throttled` durante a rodada | `0x0` | **Atende** antes e depois (`0x0`) |
 
 **Intervalo entre peças:** ____ ms. A inferência acontece por peça, então a folga é o intervalo menos o tempo de captura da câmera e o tempo de resposta do ESP. Com p95 de 141,7 ms em concorrência 1, a Pi suporta cerca de 7 peças por segundo no caso conservador (1 ÷ p95), ou 8,8 pela vazão medida em concorrência 1. Esses valores não contam a captura da câmera nem a comunicação com o ESP.
 
 ## 8. Conclusão
 
-- A API de IA na Pi responde a todas as requisições, sem erros, em todos os níveis testados.
+- A API de IA na Pi responde a todas as requisições, sem erros, em todos os níveis testados, sem estrangulamento térmico ou de tensão nos dois pontos medidos.
 - Com uma peça por vez (concorrência 1), o p95 é de 141,7 ms. A capacidade da Pi para inspeção em série é de cerca de 8 a 9 peças por segundo, e a saturação ocorre a partir de 16 req/s.
 - A velocidade da esteira só pode ser dimensionada depois de definido o intervalo entre peças e somado o tempo de captura e de comunicação com o ESP, que ainda não foram medidos.
 - Concorrência esperada em produção: 1. Não ultrapassar 2 requisições simultâneas na operação, porque a latência já cresce sem ganho de vazão relevante.
