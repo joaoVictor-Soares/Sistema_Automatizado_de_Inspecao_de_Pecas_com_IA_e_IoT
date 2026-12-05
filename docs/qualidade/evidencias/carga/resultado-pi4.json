@@ -1,0 +1,77 @@
+{
+  "url": "http://127.0.0.1:8000",
+  "saude": {
+    "status": "ok",
+    "model_loaded": true,
+    "modelo": "/home/usuario/Sistema_Automatizado_de_Inspecao_de_Pecas_com_IA_e_IoT/ia-docker/modelos/modelo_producao.tflite",
+    "refinamento": true
+  },
+  "imagens_usadas": 120,
+  "niveis": [
+    {
+      "concorrencia": 1,
+      "requisicoes": 300,
+      "duracao_s": 34.07,
+      "vazao_req_s": 8.8,
+      "latencia_media_ms": 113.5,
+      "latencia_p50_ms": 109.3,
+      "latencia_p95_ms": 141.7,
+      "latencia_p99_ms": 177.2,
+      "latencia_max_ms": 186.8,
+      "erros": 0,
+      "taxa_erro_pct": 0.0,
+      "codigos_http": {
+        "200": 300
+      }
+    },
+    {
+      "concorrencia": 2,
+      "requisicoes": 300,
+      "duracao_s": 20.13,
+      "vazao_req_s": 14.9,
+      "latencia_media_ms": 133.9,
+      "latencia_p50_ms": 129.2,
+      "latencia_p95_ms": 159.7,
+      "latencia_p99_ms": 243.5,
+      "latencia_max_ms": 254.7,
+      "erros": 0,
+      "taxa_erro_pct": 0.0,
+      "codigos_http": {
+        "200": 300
+      }
+    },
+    {
+      "concorrencia": 4,
+      "requisicoes": 300,
+      "duracao_s": 18.67,
+      "vazao_req_s": 16.07,
+      "latencia_media_ms": 247.6,
+      "latencia_p50_ms": 247.3,
+      "latencia_p95_ms": 259.1,
+      "latencia_p99_ms": 303.9,
+      "latencia_max_ms": 332.0,
+      "erros": 0,
+      "taxa_erro_pct": 0.0,
+      "codigos_http": {
+        "200": 300
+      }
+    },
+    {
+      "concorrencia": 8,
+      "requisicoes": 300,
+      "duracao_s": 18.71,
+      "vazao_req_s": 16.03,
+      "latencia_media_ms": 493.4,
+      "latencia_p50_ms": 494.4,
+      "latencia_p95_ms": 507.5,
+      "latencia_p99_ms": 557.6,
+      "latencia_max_ms": 672.9,
+      "erros": 0,
+      "taxa_erro_pct": 0.0,
+      "codigos_http": {
+        "200": 300
+      }
+    }
+  ],
+  "gerado_em": "2026-12-01 19:19:12"
+}

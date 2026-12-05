@@ -1,0 +1,77 @@
+{
+  "url": "http://127.0.0.1:8000",
+  "saude": {
+    "status": "ok",
+    "model_loaded": true,
+    "modelo": "/home/claude/sistema_automatizado_de_inspecao_de_pecas_com_ia_e_iot/ia-docker/modelos/modelo_producao.tflite",
+    "refinamento": true
+  },
+  "imagens_usadas": 120,
+  "niveis": [
+    {
+      "concorrencia": 1,
+      "requisicoes": 300,
+      "duracao_s": 3.65,
+      "vazao_req_s": 82.11,
+      "latencia_media_ms": 12.2,
+      "latencia_p50_ms": 11.5,
+      "latencia_p95_ms": 14.9,
+      "latencia_p99_ms": 17.7,
+      "latencia_max_ms": 18.4,
+      "erros": 0,
+      "taxa_erro_pct": 0.0,
+      "codigos_http": {
+        "200": 300
+      }
+    },
+    {
+      "concorrencia": 2,
+      "requisicoes": 300,
+      "duracao_s": 2.46,
+      "vazao_req_s": 122.13,
+      "latencia_media_ms": 16.3,
+      "latencia_p50_ms": 16.0,
+      "latencia_p95_ms": 21.8,
+      "latencia_p99_ms": 24.6,
+      "latencia_max_ms": 28.1,
+      "erros": 0,
+      "taxa_erro_pct": 0.0,
+      "codigos_http": {
+        "200": 300
+      }
+    },
+    {
+      "concorrencia": 4,
+      "requisicoes": 300,
+      "duracao_s": 2.22,
+      "vazao_req_s": 135.02,
+      "latencia_media_ms": 29.5,
+      "latencia_p50_ms": 28.6,
+      "latencia_p95_ms": 42.8,
+      "latencia_p99_ms": 51.7,
+      "latencia_max_ms": 60.3,
+      "erros": 0,
+      "taxa_erro_pct": 0.0,
+      "codigos_http": {
+        "200": 300
+      }
+    },
+    {
+      "concorrencia": 8,
+      "requisicoes": 300,
+      "duracao_s": 2.23,
+      "vazao_req_s": 134.28,
+      "latencia_media_ms": 59.1,
+      "latencia_p50_ms": 58.3,
+      "latencia_p95_ms": 81.0,
+      "latencia_p99_ms": 90.0,
+      "latencia_max_ms": 104.8,
+      "erros": 0,
+      "taxa_erro_pct": 0.0,
+      "codigos_http": {
+        "200": 300
+      }
+    }
+  ],
+  "gerado_em": "2026-12-04 19:02:09"
+}
